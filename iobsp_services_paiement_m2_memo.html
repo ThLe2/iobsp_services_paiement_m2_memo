@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Fiche mémo — Les directives DSP et l'espace SEPA</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+.chapitre b{color:inherit}ul{padding-left:22px}li{margin:5px 0}</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre"><b>TMK › PERFORMANCES · IOBSP NIVEAU 2 — BLOC 2 · JOURNÉE 2</b></div><h1>Fiche mémo 2 — Directives DSP et espace SEPA</h1><p class="sous">Module 2 · 1 heure · réf. programme B.3</p></div></header>
+<main class="wrap"><a class="dl" download="" href="J2_M2_Fiche_memo.pdf">⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1</span>Trois textes, un seul applicable</h2>
+<table><thead><tr><th><b>Texte</b></th><th><b>Apport</b></th><th><b>État</b></th></tr></thead><tbody><tr><td><b>DSP1</b> 2007/64/CE</td><td>Crée le statut d'établissement de paiement. Fin du monopole bancaire sur les paiements.</td><td>Abrogée</td></tr><tr><td><b>DSP2</b> (UE) 2015/2366</td><td>Open banking · authentification forte · franchise 150 € → <b>50 €</b> · transparence.</td><td><b>EN VIGUEUR</b> ord. 9 août 2017 applicable 13 janv. 2018</td></tr><tr><td><b>DSP3 + PSR</b></td><td>Refonte. Fusion des statuts ét. de paiement / monnaie électronique. Vérification IBAN-nom généralisée. Responsabilité élargie.</td><td><b>PAS APPLICABLE</b> accord politique nov. 2025 application <b>pas avant 2028</b></td></tr></tbody></table>
+<div class="enc al"><span class="t">PIÈGE</span><p> De nombreux sites annoncent la DSP3 comme « adoptée» ou « en vigueur». <b>C'est inexact.</b> Pour l'examen comme pour le client: <b>la DSP2</b> <b>est le droit applicable</b>.</p></div>
+<h2><span class="num">2</span>Les apports de la DSP2</h2>
+<p><b>Open banking</b> — deux services, sur consentement exprès du client:</p>
+<ul><li><b>Initiation de paiement</b>: un tiers déclenche un virement, sans jamais détenir les fonds.</li><li><b>Information sur les comptes</b>: agrégation, lecture seule → régime allégé (enregistrement).</li></ul>
+
+<p>La banque teneuse de compte <b>ne peut pas refuser</b> l'accès à un prestataire régulièrement enregistré.</p>
+<p><b>Authentification forte</b> (art. L. 133-44) — au moins <b>2 éléments indépendants</b> parmi:</p>
+<div class="cols c4"><div><div class="enc"><p><b>1</b> CONNAISSANCE ce que je sais</p></div></div><div><div class="enc"><p><b>2</b> POSSESSION ce que je détiens</p></div></div><div><div class="enc"><p><b>3</b> INHÉRENCE ce que je suis</p></div></div><div><div class="enc"><p><b>50 €</b> FRANCHISE depuis la DSP2</p></div></div></div>
+<p><b>Sanction du défaut d'authentification forte:</b> le payeur ne supporte <b>aucune perte</b>, sauf agissement frauduleux de sa part.</p>
+<h2><span class="num">3</span>L'espace SEPA — trois périmètres à distinguer</h2>
+<table><thead><tr><th><b>Périmètre</b></th><th><b>Contenu et enjeu</b></th></tr></thead><tbody><tr><td><b>SEPA</b></td><td>27 UE + Islande, Norvège, Liechtenstein + <b>Suisse, Andorre, Monaco, Saint-Marin, Vatican, Royaume-</b> <b>Uni</b>. → instruments SEPA, interdiction de discriminer par l'IBAN.</td></tr><tr><td><b>EEE</b></td><td>27 UE + Islande, Norvège, Liechtenstein. → <b>délai de contestation: 13 mois</b> (70 jours hors EEE, jusqu'à 120 par contrat).</td></tr><tr><td><b>Zone euro</b></td><td>États ayant adopté l'euro. → <b>VoP applicable depuis le 9 oct. 2025</b> (hors zone euro: au plus tard 9 juillet 2027).</td></tr></tbody></table>
+<h2><span class="num">4</span>Les quatre instruments SEPA</h2>
+<table><thead><tr><th><b>Instrument</b></th><th><b>Caractéristique</b></th></tr></thead><tbody><tr><td><b>SCT</b></td><td>Virement classique — <b>1 jour ouvrable</b> (2 si support papier).</td></tr><tr><td><b>SCT Inst</b></td><td>Virement instantané — <b>10 secondes</b>, 24h/24. <b>Irrévocable.</b></td></tr><tr><td><b>SDD Core</b></td><td>Prélèvement particuliers — remboursement inconditionnel <b>8 semaines</b>.</td></tr><tr><td><b>SDD B2B</b></td><td>Entre professionnels — <b>pas de remboursement</b>, mandat vérifié par la banque.</td></tr></tbody></table>
+<h2><span class="num">5</span>Règlement (UE) 2024/886</h2>
+<table><thead><tr><th><b>Apport</b></th><th><b>Depuis</b></th><th><b>Contenu</b></th></tr></thead><tbody><tr><td>Gratuité de l'instantané</td><td><b>9 janvier 2025</b></td><td>Frais ≤ ceux d'un virement classique. Obligation de le proposer.</td></tr><tr><td>Vérification du bénéficiaire (VoP)</td><td><b>9 octobre 2025</b></td><td>Contrôle nom / IBAN avant exécution. Gratuit, tous canaux.</td></tr></tbody></table>
+<p class="src"><i>Ne pas confondre la date d'</i> <b>adoption</b> <i>du règlement (13 mars 2024) et ses dates d'</i> <b>application</b> <i>.</i></p>
+<div class="enc"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p> 1. DSP2 = ordonnance du 9 août 2017, applicable depuis le 13 janvier 2018. 2. La franchise est de 50 € depuis la DSP2 — le montant de 150 € est celui de la DSP1. 3. Authentification forte: deux facteurs sur trois, indépendants entre eux. 4. Virement SEPA classique: un jour ouvrable; deux jours ouvrables sur support papier. 5. SEPA ≠ Union européenne ≠ zone euro: trois périmètres distincts. 6. La DSP3 n'est pas applicable: application pas avant 2028.</p></div>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
